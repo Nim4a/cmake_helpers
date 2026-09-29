@@ -31,7 +31,8 @@ if (MSVC)
         # /Qspectre
         /utf-8
         /W4
-        /MP     # Enable multi process build.
+        /MP3    # ToolGram: limited multi process build (avoid out-of-heap on 16GB RAM)
+        /Zm2000 # ToolGram: raise PCH heap limit (tdesktop PCH exceeds the default)
         /EHsc   # Catch C++ exceptions only, extern C functions never throw a C++ exception.
         /w15038 # wrong initialization order
         /w14265 # class has virtual functions, but destructor is not virtual
